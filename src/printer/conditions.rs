@@ -45,7 +45,9 @@ impl Printer {
         open: Kind,
         close: Kind,
     ) -> bool {
-        if !self.align_conditions {
+        // Even without alignment, moving a comment past the semicolon can
+        // attach an @m1 suppression to the next statement.
+        if self.trivia.is_empty() {
             return false;
         }
         let Some(left) = self.find_child_of_kind(node, open) else {
